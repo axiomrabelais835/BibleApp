@@ -1,3 +1,39 @@
 <resources>
     <string name="app_name">MyApplication</string>
+    <string name="app_title">BibleApp</string>
+
+    <!-- UI Action Labels / Content Descriptions -->
+    <string name="action_bookmark">Marque-page</string>
+    <string name="action_share">Partager</string>
+    <string name="action_copy">Copier</string>
+
+    <!-- Verset 1 : Jérémie 7:7 -->
+    <string name="verse_jer_7_7_book">Jérémie</string>
+    <string name="verse_jer_7_7_reference">Jérémie 7:7</string>
+    <string name="verse_jer_7_7_text">Alors je vous laisserai habiter dans ce lieu, dans le pays que j\'ai donné à vos pères, d\'éternité en éternité.</string>
+    <string name="verse_jer_7_7_translation">Louis Segond 1910</string>
+
+    <!-- Verset 2 : Jean 3:16 -->
+    <string name="verse_jn_3_16_book">Jean</string>
+    <string name="verse_jn_3_16_reference">Jean 3:16</string>
+    <string name="verse_jn_3_16_text">Car Dieu a tant aimé le monde qu\'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu\'il ait la vie éternelle.</string>
+    <string name="verse_jn_3_16_translation">Louis Segond 1910</string>
+
+    <!-- Verset 3 : Psaumes 23:1 -->
+    <string name="verse_ps_23_1_book">Psaumes</string>
+    <string name="verse_ps_23_1_reference">Psaumes 23:1</string>
+    <string name="verse_ps_23_1_text">L\'Éternel est mon berger: je ne manquerai de rien.</string>
+    <string name="verse_ps_23_1_translation">Louis Segond 1910</string>
+
+    <!-- Verset 4 : Psaumes 119:105 -->
+    <string name="verse_ps_119_105_book">Psaumes</string>
+    <string name="verse_ps_119_105_reference">Psaumes 119:105</string>
+    <string name="verse_ps_119_105_text">Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier.</string>
+    <string name="verse_ps_119_105_translation">Louis Segond 1910</string>
+
+    <!-- Verset 5 : Philippiens 4:13 -->
+    <string name="verse_php_4_13_book">Philippiens</string>
+    <string name="verse_php_4_13_reference">Philippiens 4:13</string>
+    <string name="verse_php_4_13_text">Je puis tout par celui qui me fortifie.</string>
+    <string name="verse_php_4_13_translation">Louis Segond 1910</string>
 </resources>
