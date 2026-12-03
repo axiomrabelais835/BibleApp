@@ -1,11 +1,14 @@
 package com.example.myapplication.ui.components
 
+import android.content.res.Configuration
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -27,6 +30,7 @@ import com.example.myapplication.ui.theme.BibleAppTheme
  * @param onShareClick Callback déclenché lors du clic sur le bouton de partage.
  * @param onCopyClick Callback déclenché lors du clic sur le bouton de copie.
  * @param modifier Le Modifier appliqué à la carte.
+ * @param isBookmarked Indique si le verset est marqué comme favori.
  */
 @Composable
 fun VerseCard(
@@ -34,21 +38,27 @@ fun VerseCard(
     onBookmarkClick: (Verse) -> Unit,
     onShareClick: (Verse) -> Unit,
     onCopyClick: (Verse) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isBookmarked: Boolean = false
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = BorderStroke(
+            width = 1.dp,
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+        ),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             // Entête de la carte avec livre, référence et traduction
             VerseHeaderMolecule(
@@ -62,11 +72,18 @@ fun VerseCard(
                 text = stringResource(id = verse.text)
             )
 
+            // Séparateur discret avant la barre d'actions
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+                thickness = 1.dp
+            )
+
             // Rangée des boutons d'action
             VerseActionsRow(
                 onBookmarkClick = { onBookmarkClick(verse) },
                 onShareClick = { onShareClick(verse) },
-                onCopyClick = { onCopyClick(verse) }
+                onCopyClick = { onCopyClick(verse) },
+                isBookmarked = isBookmarked
             )
         }
     }
@@ -74,10 +91,8 @@ fun VerseCard(
 
 // ==================== PREVIEWS ====================
 
-/**
- * Aperçu du composant VerseCard avec le premier verset échantillon.
- */
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Mode Clair")
+@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Mode Sombre")
 @Composable
 fun VerseCardPreview() {
     BibleAppTheme {
@@ -85,23 +100,23 @@ fun VerseCardPreview() {
             verse = sampleVerses.first(),
             onBookmarkClick = {},
             onShareClick = {},
-            onCopyClick = {}
+            onCopyClick = {},
+            isBookmarked = false
         )
     }
 }
 
-/**
- * Aperçu du composant VerseCard avec un verset plus long pour vérifier le rendu du texte.
- */
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Mode Clair - Marqué")
+@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Mode Sombre - Marqué")
 @Composable
-fun VerseCardLongTextPreview() {
+fun VerseCardBookmarkedPreview() {
     BibleAppTheme {
         VerseCard(
-            verse = sampleVerses[1],
+            verse = sampleVerses.first(),
             onBookmarkClick = {},
             onShareClick = {},
-            onCopyClick = {}
+            onCopyClick = {},
+            isBookmarked = true
         )
     }
 }
