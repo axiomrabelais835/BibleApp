@@ -248,6 +248,7 @@ private fun copyVerse(context: Context, verse: BibleVerse) {
     copyText(context, formatBibleVerseForSharing(verse))
 }
 
+//Partager un texte
 private fun shareText(context: Context, text: String) {
     val sendIntent = Intent(Intent.ACTION_SEND).apply {
         putExtra(Intent.EXTRA_TEXT, text)
@@ -256,6 +257,8 @@ private fun shareText(context: Context, text: String) {
     val shareIntent = Intent.createChooser(sendIntent, context.getString(R.string.share_title))
     context.startActivity(shareIntent)
 }
+
+//Copier untexte
 
 private fun copyText(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
