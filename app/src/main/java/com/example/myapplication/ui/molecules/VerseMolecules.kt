@@ -1,5 +1,9 @@
 package com.example.myapplication.ui.molecules
 
+<<<<<<< HEAD
+=======
+import android.content.res.Configuration
+>>>>>>> f58003306173502b70793c088c033df9f0ec276a
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -28,6 +32,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.myapplication.R
 import com.example.myapplication.ui.atoms.VerseReferenceBadge
+<<<<<<< HEAD
+=======
+import com.example.myapplication.ui.theme.BibleAppTheme
+>>>>>>> f58003306173502b70793c088c033df9f0ec276a
 
 /**
  * Molécule assemblant le nom du livre, le badge de référence et la traduction.
@@ -51,10 +59,20 @@ fun VerseHeaderMolecule(
 
         Spacer(modifier = Modifier.width(8.dp))
 
+<<<<<<< HEAD
         VerseReferenceBadge(text = reference)
 
         Spacer(modifier = Modifier.weight(1f))
 
+=======
+        // Badge de référence pill coloré
+        VerseReferenceBadge(text = reference)
+
+        // Espace flexible pour repousser la traduction vers la droite
+        Spacer(modifier = Modifier.weight(1f))
+
+        // Traduction de la Bible
+>>>>>>> f58003306173502b70793c088c033df9f0ec276a
         Text(
             text = translation,
             style = MaterialTheme.typography.labelMedium,
@@ -66,6 +84,8 @@ fun VerseHeaderMolecule(
 /**
  * Molécule représentant la barre d'actions (Bookmark, Share, Copy).
  * Totalement stateless (sans état interne) : les clics remontent via des lambdas.
+ *
+ * @param isBookmarked Indique si le verset est actuellement dans les marque-pages.
  */
 @Composable
 fun VerseActionsRow(
@@ -85,6 +105,10 @@ fun VerseActionsRow(
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically
     ) {
+<<<<<<< HEAD
+=======
+        // IconButton pour le Bookmark (Marque-page) avec cible tactile de 48.dp
+>>>>>>> f58003306173502b70793c088c033df9f0ec276a
         IconButton(
             onClick = onBookmarkClick,
             modifier = Modifier.size(48.dp)
@@ -98,6 +122,10 @@ fun VerseActionsRow(
 
         Spacer(modifier = Modifier.width(4.dp))
 
+<<<<<<< HEAD
+=======
+        // TextButton stylé avec icône pour le Partage
+>>>>>>> f58003306173502b70793c088c033df9f0ec276a
         TextButton(
             onClick = onShareClick,
             modifier = Modifier.heightIn(min = 48.dp)
@@ -116,6 +144,10 @@ fun VerseActionsRow(
 
         Spacer(modifier = Modifier.width(4.dp))
 
+<<<<<<< HEAD
+=======
+        // TextButton stylé avec icône pour la Copie
+>>>>>>> f58003306173502b70793c088c033df9f0ec276a
         TextButton(
             onClick = onCopyClick,
             modifier = Modifier.heightIn(min = 48.dp)
@@ -136,26 +168,47 @@ fun VerseActionsRow(
 
 // ==================== PREVIEWS ====================
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Mode Clair")
+@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Mode Sombre")
 @Composable
 fun VerseHeaderMoleculePreview() {
-    MaterialTheme {
+    BibleAppTheme {
         VerseHeaderMolecule(
             book = "Jérémie",
             reference = "Jérémie 7:7",
+<<<<<<< HEAD
             translation = "LSG"
+=======
+            translation = "LSG 1910"
+>>>>>>> f58003306173502b70793c088c033df9f0ec276a
         )
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Mode Clair")
+@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Mode Sombre")
 @Composable
 fun VerseActionsRowPreview() {
-    MaterialTheme {
+    BibleAppTheme {
         VerseActionsRow(
             onBookmarkClick = {},
             onShareClick = {},
-            onCopyClick = {}
+            onCopyClick = {},
+            isBookmarked = false
+        )
+    }
+}
+
+@Preview(showBackground = true, name = "Mode Clair - Marqué")
+@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Mode Sombre - Marqué")
+@Composable
+fun VerseActionsRowBookmarkedPreview() {
+    BibleAppTheme {
+        VerseActionsRow(
+            onBookmarkClick = {},
+            onShareClick = {},
+            onCopyClick = {},
+            isBookmarked = true
         )
     }
 }

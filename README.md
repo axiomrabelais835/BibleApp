@@ -24,5 +24,6 @@ Projet d'application Android biblique développée avec Jetpack Compose et Mater
   - Assemblage des écrans dans `ui/screens/` et intégration de la vue principale dans `MainActivity.kt`.
 
 ## Capture d'écran finale
-<img width="408" height="635" alt="image" src="https://github.com/user-attachments/assets/5b513b14-8495-4148-83b0-8517727d675a" />
+<img width="741" height="617" alt="image" src="https://github.com/user-attachments/assets/dd66f7e3-1ba6-42ff-aaa4-d0c83b05dee9" />
+
 

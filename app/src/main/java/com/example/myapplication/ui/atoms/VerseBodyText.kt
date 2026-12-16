@@ -1,5 +1,6 @@
 package com.example.myapplication.ui.atoms
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,12 +26,13 @@ fun VerseBodyText(
     Text(
         text = text,
         style = MaterialTheme.typography.bodyLarge,
-        color = MaterialTheme.colorScheme.onBackground,
-        modifier = modifier.padding(vertical = 8.dp, horizontal = 12.dp)
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = modifier.padding(vertical = 4.dp)
     )
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Mode Clair")
+@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Mode Sombre")
 @Composable
 fun VerseBodyTextPreview() {
     BibleAppTheme {
