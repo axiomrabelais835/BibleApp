@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<<<<<<< HEAD
 <resources>
-=======
-<resources xmlns:tools="http://schemas.android.com/tools">
->>>>>>> f58003306173502b70793c088c033df9f0ec276a
     <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/splash_background</item>
         <item name="android:windowSplashScreenBackground">@color/splash_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_transparent</item>
-<<<<<<< HEAD
-=======
-        <item name="android:windowSplashScreenAnimationDuration">0</item>
->>>>>>> f58003306173502b70793c088c033df9f0ec276a
     </style>
 
     <style name="Theme.MyApplication" parent="Base.Theme.MyApplication" />

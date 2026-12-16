@@ -1,14 +1,11 @@
 package com.example.myapplication.ui.components
 
-import android.content.res.Configuration
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -30,11 +27,7 @@ import com.example.myapplication.ui.theme.BibleAppTheme
  * @param onShareClick Callback déclenché lors du clic sur le bouton de partage.
  * @param onCopyClick Callback déclenché lors du clic sur le bouton de copie.
  * @param modifier Le Modifier appliqué à la carte.
-<<<<<<< HEAD
  * @param isBookmarked Indique si le verset est marqué.
-=======
- * @param isBookmarked Indique si le verset est marqué comme favori.
->>>>>>> f58003306173502b70793c088c033df9f0ec276a
  */
 @Composable
 fun VerseCard(
@@ -48,21 +41,16 @@ fun VerseCard(
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        border = BorderStroke(
-            width = 1.dp,
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-        ),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            contentColor = MaterialTheme.colorScheme.onSurface
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // Entête de la carte avec livre, référence et traduction
             VerseHeaderMolecule(
@@ -74,12 +62,6 @@ fun VerseCard(
             // Corps textuel du verset
             VerseBodyText(
                 text = stringResource(id = verse.text)
-            )
-
-            // Séparateur discret avant la barre d'actions
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                thickness = 1.dp
             )
 
             // Rangée des boutons d'action
@@ -95,8 +77,10 @@ fun VerseCard(
 
 // ==================== PREVIEWS ====================
 
-@Preview(showBackground = true, name = "Mode Clair")
-@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Mode Sombre")
+/**
+ * Aperçu du composant VerseCard avec le premier verset échantillon.
+ */
+@Preview(showBackground = true)
 @Composable
 fun VerseCardPreview() {
     BibleAppTheme {
@@ -104,23 +88,23 @@ fun VerseCardPreview() {
             verse = sampleVerses.first(),
             onBookmarkClick = {},
             onShareClick = {},
-            onCopyClick = {},
-            isBookmarked = false
+            onCopyClick = {}
         )
     }
 }
 
-@Preview(showBackground = true, name = "Mode Clair - Marqué")
-@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Mode Sombre - Marqué")
+/**
+ * Aperçu du composant VerseCard avec un verset plus long pour vérifier le rendu du texte.
+ */
+@Preview(showBackground = true)
 @Composable
-fun VerseCardBookmarkedPreview() {
+fun VerseCardLongTextPreview() {
     BibleAppTheme {
         VerseCard(
-            verse = sampleVerses.first(),
+            verse = sampleVerses[1],
             onBookmarkClick = {},
             onShareClick = {},
-            onCopyClick = {},
-            isBookmarked = true
+            onCopyClick = {}
         )
     }
 }

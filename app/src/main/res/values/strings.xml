@@ -10,11 +10,7 @@
     <string name="share_title">Partager le verset</string>
 
     <!-- Splash Screen -->
-<<<<<<< HEAD
     <string name="splash_title">Sainte Bible</string>
-=======
-    <string name="splash_title">BibleApp</string>
->>>>>>> f58003306173502b70793c088c033df9f0ec276a
     <string name="splash_subtitle">Méditez la Parole chaque jour</string>
 
     <!-- Verset 1 : Jérémie 7:7 -->
