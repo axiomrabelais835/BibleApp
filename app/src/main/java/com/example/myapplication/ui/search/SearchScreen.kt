@@ -18,7 +18,6 @@ import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +30,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -39,9 +37,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import com.example.myapplication.R
 import com.example.myapplication.model.BibleVerse
 import com.example.myapplication.ui.components.BibleVerseCard
+import com.example.myapplication.ui.components.ShimmerItem
 
 @Composable
 fun SearchScreen(
@@ -73,7 +71,7 @@ fun SearchScreen(
                 value = query,
                 onValueChange = { viewModel.onQueryChange(it) },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Rechercher un mot, un verset...") },
+                placeholder = { Text("Ex: Jean 3:16, Romains, Paul, amour...") },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Search,
@@ -108,22 +106,23 @@ fun SearchScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Entrez au moins 3 caractères pour lancer la recherche dans la Bible",
+                            text = "Recherchez un mot (ex: amour), une référence (ex: Jean 3:16, Psaumes 23) ou un auteur (ex: Paul, Moïse, Jean)",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(horizontal = 24.dp)
                         )
                     }
                 }
 
                 is SearchUiState.Loading -> {
-                    Box(
+                    Column(
                         modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        CircularProgressIndicator(
-                            color = MaterialTheme.colorScheme.primary
-                        )
+                        repeat(4) {
+                            ShimmerItem()
+                        }
                     }
                 }
 
@@ -144,6 +143,13 @@ fun SearchScreen(
                             text = "Aucun verset trouvé pour « $query »",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "Essayez avec une référence (ex: Jean 3:16) ou un mot clef (ex: amour, lumière).",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
                         )
                     }
                 }

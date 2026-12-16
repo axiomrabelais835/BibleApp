@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
@@ -37,12 +36,13 @@ class SearchViewModel(
 
     init {
         _query
-            .debounce(400)
+            .debounce(300)
             .distinctUntilChanged()
             .onEach { text ->
-                if (text.trim().length >= 3) {
-                    performSearch(text.trim())
-                } else if (text.isEmpty()) {
+                val trimmed = text.trim()
+                if (trimmed.length >= 2) {
+                    performSearch(trimmed)
+                } else if (trimmed.isEmpty()) {
                     _uiState.value = SearchUiState.Idle
                 }
             }
@@ -54,15 +54,16 @@ class SearchViewModel(
     }
 
     fun retry() {
-        if (_query.value.trim().length >= 3) {
-            performSearch(_query.value.trim())
+        val trimmed = _query.value.trim()
+        if (trimmed.length >= 2) {
+            performSearch(trimmed)
         }
     }
 
     private fun performSearch(searchTerm: String) {
         viewModelScope.launch {
             _uiState.value = SearchUiState.Loading
-            val result = repository.search(searchTerm)
+            val result = repository.searchSmart(searchTerm)
             result.onSuccess { list ->
                 if (list.isEmpty()) {
                     _uiState.value = SearchUiState.Empty
