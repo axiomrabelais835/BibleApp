@@ -1,16 +1,33 @@
 package com.example.myapplication.ui.molecules
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material3.*
+import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.myapplication.R
+import com.example.myapplication.ui.atoms.VerseReferenceBadge
 
 /**
  * Molécule assemblant le nom du livre, le badge de référence et la traduction.
@@ -23,52 +40,25 @@ fun VerseHeaderMolecule(
     modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Nom du livre
         Text(
             text = book,
-            style = MaterialTheme.typography.titleMedium
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface
         )
-        
+
         Spacer(modifier = Modifier.width(8.dp))
-        
-        // Badge de référence (atome fait par le coéquipier, avec fallback temporaire si non fusionné)
-        VerseReferenceBadgeStub(reference = reference)
-        
-        // Espace flexible pour repousser la traduction vers la droite
+
+        VerseReferenceBadge(text = reference)
+
         Spacer(modifier = Modifier.weight(1f))
-        
-        // Traduction de la Bible
+
         Text(
             text = translation,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.secondary
-        )
-    }
-}
-
-/**
- * Stub provisoire en attendant que l'atome VerseReferenceBadge de ton coéquipier soit disponible.
- */
-@Composable
-private fun VerseReferenceBadgeStub(
-    reference: String,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        modifier = modifier,
-        shape = MaterialTheme.shapes.small,
-        color = MaterialTheme.colorScheme.primaryContainer
-    ) {
-        Text(
-            text = reference,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
         )
     }
 }
@@ -82,38 +72,64 @@ fun VerseActionsRow(
     onBookmarkClick: () -> Unit,
     onShareClick: () -> Unit,
     onCopyClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isBookmarked: Boolean = false
 ) {
+    val bookmarkIconColor by animateColorAsState(
+        targetValue = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        label = "bookmarkColorAnimation"
+    )
+
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Variante 1 : IconButton pour le Bookmark
-        IconButton(onClick = onBookmarkClick) {
+        IconButton(
+            onClick = onBookmarkClick,
+            modifier = Modifier.size(48.dp)
+        ) {
             Icon(
-                imageVector = Icons.Default.Bookmark,
-                contentDescription = "Ajouter aux favoris"
+                imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                contentDescription = stringResource(id = R.string.action_bookmark),
+                tint = bookmarkIconColor
             )
         }
 
-        // Variante 2 : IconButton pour le Partage
-        IconButton(onClick = onShareClick) {
+        Spacer(modifier = Modifier.width(4.dp))
+
+        TextButton(
+            onClick = onShareClick,
+            modifier = Modifier.heightIn(min = 48.dp)
+        ) {
             Icon(
                 imageVector = Icons.Default.Share,
-                contentDescription = "Partager le verset"
+                contentDescription = null,
+                modifier = Modifier.size(18.dp)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = stringResource(id = R.string.action_share),
+                style = MaterialTheme.typography.labelLarge
             )
         }
 
-        // Variante 3 : TextButton combiné avec une icône pour la Copie
-        TextButton(onClick = onCopyClick) {
+        Spacer(modifier = Modifier.width(4.dp))
+
+        TextButton(
+            onClick = onCopyClick,
+            modifier = Modifier.heightIn(min = 48.dp)
+        ) {
             Icon(
                 imageVector = Icons.Default.ContentCopy,
                 contentDescription = null,
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier.size(18.dp)
             )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(text = "Copier")
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = stringResource(id = R.string.action_copy),
+                style = MaterialTheme.typography.labelLarge
+            )
         }
     }
 }
@@ -126,7 +142,7 @@ fun VerseHeaderMoleculePreview() {
     MaterialTheme {
         VerseHeaderMolecule(
             book = "Jérémie",
-            reference = "7:7",
+            reference = "Jérémie 7:7",
             translation = "LSG"
         )
     }

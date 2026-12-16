@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+.idea/
+local.properties
+*.iml
+build/
+.gradle/

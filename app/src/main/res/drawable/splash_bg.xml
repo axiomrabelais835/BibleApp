@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="192dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+
+    <!-- Ciel et coucher de soleil -->
+    <path
+        android:pathData="M0,0h360v640h-360z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="180"
+                android:startY="0"
+                android:endX="180"
+                android:endY="640"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FF4A2810" />
+                <item android:offset="0.3" android:color="#FF9C5D27" />
+                <item android:offset="0.55" android:color="#FFE8A348" />
+                <item android:offset="0.75" android:color="#FFD48435" />
+                <item android:offset="1.0" android:color="#FF1A120B" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Nuages au soleil couchant -->
+    <path
+        android:pathData="M-20,40 Q60,10 140,50 T300,30 T380,60 L380,120 L-20,120 Z"
+        android:fillColor="#352C1E14" />
+    <path
+        android:pathData="M-10,90 Q80,60 180,100 T370,80 L370,160 L-10,160 Z"
+        android:fillColor="#25422817" />
+
+    <!-- Éclat du Soleil à l'horizon -->
+    <path
+        android:pathData="M270,300 A45,45 0 1,1 270,299.9 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="270"
+                android:centerY="300"
+                android:gradientRadius="70"
+                android:type="radial">
+                <item android:offset="0.0" android:color="#FFFFF5E0" />
+                <item android:offset="0.4" android:color="#FFFDCE72" />
+                <item android:offset="1.0" android:color="#00E8A348" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Silhouettes des montagnes au loin -->
+    <path
+        android:pathData="M0,360 L50,330 L110,350 L180,310 L250,335 L310,295 L360,320 L360,640 L0,640 Z"
+        android:fillColor="#FF3D2517" />
+    <path
+        android:pathData="M0,380 L80,350 L160,375 L240,330 L320,360 L360,345 L360,640 L0,640 Z"
+        android:fillColor="#FF28180E" />
+
+    <!-- Falaise et Rochers au premier plan -->
+    <path
+        android:pathData="M0,420 L140,430 L220,460 L360,490 L360,640 L0,640 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="420"
+                android:endX="180"
+                android:endY="640"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FF24160D" />
+                <item android:offset="1.0" android:color="#FF0D0704" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Lampe à pétrole / Lanterne embrasée à gauche -->
+    <path
+        android:pathData="M45,445 L75,445 L72,455 L48,455 Z"
+        android:fillColor="#FF1E1610" />
+    <path
+        android:pathData="M50,410 Q45,427 50,445 L70,445 Q75,427 70,410 Z"
+        android:fillColor="#FF4A341B" />
+    <path
+        android:pathData="M54,420 A6,12 0 1,1 54,419.9 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="60"
+                android:centerY="425"
+                android:gradientRadius="25"
+                android:type="radial">
+                <item android:offset="0.0" android:color="#FFFFFAED" />
+                <item android:offset="0.4" android:color="#FFFEB638" />
+                <item android:offset="1.0" android:color="#00D97706" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M50,410 L70,410 L66,400 L54,400 Z"
+        android:fillColor="#FF1A120B" />
+    <path
+        android:pathData="M60,400 L60,380"
+        android:strokeColor="#FF2A1D13"
+        android:strokeWidth="3" />
+
+    <!-- Sainte Bible ouverte / posée sur le rocher -->
+    <path
+        android:pathData="M70,470 L210,515 L205,530 L65,485 Z"
+        android:fillColor="#FFD4AF37" />
+    <path
+        android:pathData="M60,480 L205,528 L195,548 L50,500 Z"
+        android:fillColor="#FF3A1E08" />
+    <path
+        android:pathData="M65,475 L210,523 L205,533 L60,485 Z"
+        android:fillColor="#FF5C3310" />
+    <path
+        android:pathData="M110,495 L155,510 L153,514 L108,499 Z"
+        android:fillColor="#FFF5D061" />
+
+    <!-- Lueur chaleureuse de la lanterne sur la Bible et les rochers -->
+    <path
+        android:pathData="M0,350 A160,160 0 1,1 0,349.9 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="60"
+                android:centerY="425"
+                android:gradientRadius="160"
+                android:type="radial">
+                <item android:offset="0.0" android:color="#66FFC107" />
+                <item android:offset="0.5" android:color="#33FF9800" />
+                <item android:offset="1.0" android:color="#00000000" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

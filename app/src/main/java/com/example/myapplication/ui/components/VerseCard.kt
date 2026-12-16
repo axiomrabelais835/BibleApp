@@ -27,6 +27,7 @@ import com.example.myapplication.ui.theme.BibleAppTheme
  * @param onShareClick Callback déclenché lors du clic sur le bouton de partage.
  * @param onCopyClick Callback déclenché lors du clic sur le bouton de copie.
  * @param modifier Le Modifier appliqué à la carte.
+ * @param isBookmarked Indique si le verset est marqué.
  */
 @Composable
 fun VerseCard(
@@ -34,7 +35,8 @@ fun VerseCard(
     onBookmarkClick: (Verse) -> Unit,
     onShareClick: (Verse) -> Unit,
     onCopyClick: (Verse) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isBookmarked: Boolean = false
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -66,7 +68,8 @@ fun VerseCard(
             VerseActionsRow(
                 onBookmarkClick = { onBookmarkClick(verse) },
                 onShareClick = { onShareClick(verse) },
-                onCopyClick = { onCopyClick(verse) }
+                onCopyClick = { onCopyClick(verse) },
+                isBookmarked = isBookmarked
             )
         }
     }

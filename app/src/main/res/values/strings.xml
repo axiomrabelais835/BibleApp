@@ -1,11 +1,17 @@
 <resources>
-    <string name="app_name">MyApplication</string>
-    <string name="app_title">BibleApp</string>
+    <string name="app_name">Sainte Bible</string>
+    <string name="app_title">Sainte Bible</string>
 
     <!-- UI Action Labels / Content Descriptions -->
     <string name="action_bookmark">Marque-page</string>
     <string name="action_share">Partager</string>
     <string name="action_copy">Copier</string>
+    <string name="verse_copied">Verset copié</string>
+    <string name="share_title">Partager le verset</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_title">Sainte Bible</string>
+    <string name="splash_subtitle">Méditez la Parole chaque jour</string>
 
     <!-- Verset 1 : Jérémie 7:7 -->
     <string name="verse_jer_7_7_book">Jérémie</string>

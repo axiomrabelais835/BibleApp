@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport Technique et Fonctionnel - Sainte Bible</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+            @bottom-right {
+                content: counter(page);
+            }
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1c1b1f;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        .header-bg {
+            background: linear-gradient(135deg, #2B3A67 0%, #111522 100%);
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .header-bg h1 {
+            font-family: 'Georgia', serif;
+            font-size: 28px;
+            margin: 0 0 10px 0;
+            color: #E6C687;
+        }
+        .header-bg p {
+            margin: 5px 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        h2 {
+            color: #2B3A67;
+            font-family: 'Georgia', serif;
+            border-bottom: 2px solid #E6C687;
+            padding-bottom: 6px;
+            margin-top: 30px;
+            font-size: 20px;
+        }
+        h3 {
+            color: #4A3700;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .badge {
+            background-color: #F4E8CE;
+            color: #4A3700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #DCD4C4;
+            padding: 10px;
+            text-align: left;
+            font-size: 13px;
+        }
+        th {
+            background-color: #F4EFE5;
+            color: #2B3A67;
+        }
+        .code-box {
+            background-color: #F4EFE5;
+            border-left: 4px solid #2B3A67;
+            padding: 12px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #7D7667;
+            border-top: 1px solid #EBE5D9;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-bg">
+        <h1>Rapport Technique et Fonctionnel</h1>
+        <p><strong>Projet :</strong> Application Android « Sainte Bible » (Louis Segond 1910)</p>
+        <p><strong>Package :</strong> com.example.myapplication | <strong>Branche :</strong> feature/Rabelais</p>
+        <p><strong>Architecture :</strong> Clean Architecture, MVVM, State Hoisting, Jetpack Compose, Material 3</p>
+    </div>
+
+    <h2>1. Présentation et Architecture Globale</h2>
+    <p>L'application <strong>Sainte Bible</strong> est une solution moderne et complète dédiée à la lecture, à la recherche et à la méditation de la Bible (version Louis Segond 1910). Elle intègre l'ensemble des 66 livres bibliques de l'Ancien et du Nouveau Testament.</p>
+
+    <h3>Structure du Projet</h3>
+    <ul>
+        <li><span class="badge">data/</span> : Gestion des données, client Retrofit 2 (API Bolls Life), DTOs, Repository avec cache disque JSON et DataStore Preferences.</li>
+        <li><span class="badge">model/</span> : Modèles métier (<code>BibleVerse</code>, <code>BibleBook</code>, <code>Verse</code>).</li>
+        <li><span class="badge">ui/</span> : Interface utilisateur structurée par fonctionnalité (<code>home</code>, <code>chapters</code>, <code>reading</code>, <code>search</code>, <code>favorites</code>, <code>settings</code>, <code>screens</code>, <code>theme</code>, <code>navigation</code>).</li>
+    </ul>
+
+    <h2>2. Description des Écrans et Fonctionnalités</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Écran / Composant</th>
+                <th>Description Fonctionnelle</th>
+                <th>Détails Techniques</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Splash Screen</strong></td>
+                <td>Écran de démarrage avec visuel vectoriel (Bible, lanterne, coucher de soleil) et animation de fondu.</td>
+                <td><code>animateFloatAsState</code> (1000ms), <code>LaunchedEffect</code> (2500ms), thèmes XML v31 sans animation système.</td>
+            </tr>
+            <tr>
+                <td><strong>Accueil (Lire)</strong></td>
+                <td>Header en dégradé, carte « Reprendre la lecture », « Verset du jour » et 66 livres filtrables (AT/NT).</td>
+                <td><code>LazyColumn</code>, cartes M3 20dp, filtres <code>FilterChip</code>, intégration <code>LastRead</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>Chapitres</strong></td>
+                <td>Sélecteur de chapitres sous forme de grille interactive.</td>
+                <td><code>LazyVerticalGrid</code> adaptative, cartes numérotées cliquables.</td>
+            </tr>
+            <tr>
+                <td><strong>Lecture</strong></td>
+                <td>Affichage des versets d'un chapitre en typographie Serif avec navigation inter-chapitres et barre d'actions.</td>
+                <td><code>BibleVerseCard</code>, taille de police dynamique, boutons Précédent/Suivant, actions Copier/Partager/Marquer.</td>
+            </tr>
+            <tr>
+                <td><strong>Rechercher</strong></td>
+                <td>Moteur de recherche globale sur la Bible entière avec surlignage des mots trouvés.</td>
+                <td>Debounce 400ms, min 3 caractères, <code>AnnotatedString</code>, états Idle/Loading/Success/Empty/Error.</td>
+            </tr>
+            <tr>
+                <td><strong>Favoris</strong></td>
+                <td>Gestion réactive des versets favoris sauvegardés par l'utilisateur.</td>
+                <td>Persistance DataStore Preferences (<code>Set&lt;String&gt;</code>), suppression en un clic, état vide.</td>
+            </tr>
+            <tr>
+                <td><strong>Paramètres</strong></td>
+                <td>Réglages de l'application (taille du texte de 1 à 5, thème Clair/Sombre/Système).</td>
+                <td>DataStore Preferences, <code>Slider</code>, <code>FilterChip</code>, bascule dynamique du thème.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. API Distante, Cache et Persistance</h2>
+    <div class="code-box">
+        <strong>API REST Distante :</strong> Bolls Life (<code>https://bolls.life/</code>)<br>
+        <strong>Code Traduction :</strong> FRLSG (French Louis Segond 1910)<br>
+        <strong>Nettoyage :</strong> Extension <code>cleanHtml()</code> sur toutes les chaînes de versets.<br>
+        <strong>Cache Disque Hors-Ligne :</strong> Stockage des chapitres lus dans <code>filesDir/chapters/chapter_{bookId}_{chapter}.json</code>.
+    </div>
+
+    <h2>4. Correctifs Majeurs apportés</h2>
+    <ul>
+        <li><strong>Résolution du Bug API :</strong> Correction de l'identifiant de traduction de <code>LSG</code> vers <code>FRLSG</code> pour récupérer la totalité des versets et recherches.</li>
+        <li><strong>Stabilité Android 12+ :</strong> Suppression de l'attribut XML <code>windowSplashScreenAnimationDuration=0</code> évitant les fermetures subites au démarrage.</li>
+        <li><strong>Sécurisation Jetpack Compose :</strong> Conversion du fond du Splash Screen en VectorDrawable <code>&lt;vector&gt;</code> pour éliminer toute exception de parsing d'images.</li>
+        <li><strong>Protection DataStore :</strong> Ajout du gestionnaire <code>.catch</code> sur les flux DataStore pour parer aux erreurs E/S coroutine.</li>
+    </ul>
+
+    <div class="footer">
+        Document généré automatiquement — Application Android Sainte Bible © 2026
+    </div>
+
+</body>
+</html>
